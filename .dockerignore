@@ -1,0 +1,5 @@
+**
+!portkit/
+!portkit/**
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" role="img" aria-label="Portkit">
+  <g transform="translate(100 70)">
+    <path d="M0 -43 A43 43 0 0 0 0 43" fill="none" stroke="#F28C28" stroke-width="12"/>
+    <g fill="#F28C28">
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(-180)"/>
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(-150)"/>
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(-120)"/>
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(-90)"/>
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(-60)"/>
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(-30)"/>
+    <path d="M-8 -43 Q-5 -49 -4 -55 H4 Q5 -49 8 -43 Z" transform="rotate(0)"/>
+    </g>
+    <path d="M-13 0 H14 L38 -25 V-43 M14 0 H44 M14 0 L38 25 V43 M0 -26 H13 L24 -40 M0 26 H13 L24 40" fill="none" stroke="#C4C9CE" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="#C4C9CE">
+    <circle cx="38" cy="-43" r="6"/>
+    <circle cx="44" cy="0" r="6"/>
+    <circle cx="38" cy="43" r="6"/>
+    <circle cx="24" cy="-40" r="6"/>
+    <circle cx="24" cy="40" r="6"/>
+    <circle cx="-13" cy="0" r="6"/>
+    </g>
+  </g>
+  <text x="100" y="155" text-anchor="middle" font-size="28" font-weight="bold" font-family="Arial,sans-serif" fill="#E8EDF2">Port<tspan fill="#F28C28">kit</tspan></text>
+</svg>

@@ -1,0 +1,23 @@
+name: Docker and Ollama
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['compose*.yaml', 'Dockerfile', 'scripts/smoke.py', '.github/workflows/docker.yml']
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.host.yaml config -q
+      - run: docker compose -f compose.yaml -f compose.gpu.yaml config -q
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T ollama ollama pull qwen2.5-coder:0.5b
+      - run: python3 scripts/smoke.py qwen2.5-coder:0.5b
+      - if: failure()
+        run: docker compose logs --tail 50
+      - if: always()
+        run: docker compose down

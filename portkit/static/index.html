@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portkit</title><link rel="icon" id="favicon">
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><body><script src="/boot.js"></script><header><nav>
+<button id="home" class="mark" title="Редактор" aria-label="Portkit"><img id="brand" alt="" width="40" height="40"><span>Port<b>kit</b></span></button>
+<div class="sep"></div><label class="pick" data-i="book"><span id="exampleName">Примеры кода</span><select id="examples" aria-label="Примеры кода"><option value="">Примеры кода</option><option value="0">Числа Фибоначчи</option><option value="1">Факториал</option><option value="2">Сумма квадратов</option></select></label>
+<button class="flat" id="historyBtn" title="История" data-i="history"><span class="navtext">История</span></button>
+<span class="right demo" id="connection">Ollama</span><div class="sep"></div>
+<button class="flat" id="help" title="Как пользоваться Portkit · F1" aria-label="Как пользоваться Portkit" data-i="bulb"></button>
+<button id="theme" role="switch" aria-checked="false" aria-label="Светлая тема" title="Сменить тему"><i></i></button>
+<button class="flat" id="settings" title="Настройки" data-i="gear"></button>
+</nav></header><main>
+<div class="bar"><button id="refresh" title="Обновить модели">↻</button>
+<label class="pick" data-i="cube"><span id="modelText"></span><select id="model" aria-label="Модель"></select></label>
+
+<label class="pick" data-i="sliders"><span id="modeText"></span><select id="mode" aria-label="Стиль перевода"><option>Сохранить структуру</option><option>Адаптировать стиль</option></select></label>
+<button class="right action" id="run" data-i="play"><span id="runText">Портировать</span><kbd>Ctrl ↵</kbd></button>
+</div>
+
+<div class="grid">
+<article><div class="tools">
+<div class="tab"><span class="lang" id="fromIcon"></span><span id="name"></span></div>
+<select id="from" hidden aria-label="Исходный язык"></select><button class="pick right languagePick" id="fromButton" aria-haspopup="menu" aria-controls="languageMenu" aria-expanded="false" title="Исходный язык"><span id="fromText"></span></button><div class="sep"></div>
+<button class="flat" title="Открыть файл" id="open" data-i="folder"></button><input type="file" id="file" hidden><button class="flat" id="clear" title="Очистить код" data-i="trash"></button></div>
+<div class="edit"><pre id="paint" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" id="src" aria-label="Исходный код"></textarea><div class="nums" id="nums1"></div></div>
+<div class="foot"><span id="count"></span><span id="pos" class="right"></span></div></article><div class="spine"><button id="swap" aria-controls="report" title="Поменять языки местами"><canvas id="mechanism" width="224" height="224" aria-hidden="true"></canvas></button></div><article><div class="tools">
+<div class="tab"><span class="lang" id="toIcon"></span><span id="outName"></span></div>
+<select id="to" hidden aria-label="Целевой язык"></select><button class="pick right languagePick" id="toButton" aria-haspopup="menu" aria-controls="languageMenu" aria-expanded="false" title="Целевой язык"><span id="toText"></span></button><div class="sep"></div>
+<button class="flat" title="Копировать" id="copy" data-i="copy"></button><button class="flat" id="download" data-i="down" title="Скачать"></button></div>
+<div class="edit"><pre id="out" tabindex="0"></pre><div class="nums" id="nums2"></div></div>
+<div class="foot"><button id="flag" aria-controls="report"></button><span class="right" id="count2"></span></div></article>
+</div>
+<section id="terminal" aria-label="Консоль Portkit">
+<div id="handle" title="Потяните для изменения высоты"></div>
+<div class="conHead"><button id="toggle" data-i="term" aria-expanded="true">Журнал</button>
+<button id="commands" class="flat right" title="Список команд">help</button>
+<button id="wipe" class="flat" title="Очистить консоль" data-i="trash"></button>
+<button id="fold" class="flat" title="Свернуть или развернуть консоль" data-i="arrow"></button></div>
+<div id="linesLog" role="log"></div><form class="prompt" id="prompt"><label for="command">portkit ›</label><input id="command" autocomplete="off" spellcheck="false" placeholder="Введите команду или help" aria-label="Команда консоли"></form>
+</section>
+<div class="notice"><span id="message" role="status"></span><span class="right" id="time"></span><span class="sep"></span><span class="right" style="margin:0">UTF-8</span></div></main>
+<div role="menu" id="languageMenu" hidden></div><aside id="report" hidden aria-label="Ход выполнения">
+<div class="row"><strong id="reportTitle"></strong><button id="dismiss" class="flat right" title="Закрыть" data-i="close"></button></div>
+<div id="route"></div>
+<dl><dt>Модель</dt><dd id="engine"></dd><dt>Попытка</dt><dd id="portStep"></dd><dt>Диагностика</dt><dd id="compileStep"></dd></dl><p>Программа не запускает полученный код. Проверьте поведение своими тестами.</p></aside>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="dialoghead"><h2 id="guideTitle" data-i="bulb">Как пользоваться Portkit</h2><button class="flat close" data-i="close" title="Закрыть"></button></div>
+<div class="guidebody"><img id="guideLogo" alt="Portkit">
+<p>Portkit переводит один файл через локальную Ollama. Исходник остаётся на стороне вашего сервера.</p>
+<ol><li>Запустите Ollama. Установите модель командой <code>ollama pull qwen2.5-coder:3b</code> или выберите уже установленную. Нажмите ↻ для обновления списка.</li>
+<li>Откройте файл UTF-8 до 12 000 байт или выберите пример. Укажите разные языки.</li>
+<li>Выберите стиль и нажмите Ctrl + Enter. Шестерёнки означают генерацию, глаз — проверку ответа. Нажмите на индикатор для просмотра статуса.</li>
+<li>Проверьте результат и скачайте файл. Если проверка пропущена, установите нужный инструмент и включите --external-checks для доверенного кода.</li></ol>
+<details><summary>История и журнал</summary><p>История хранится до перезагрузки. В журнале доступны help, run, status, stop, clear. Команда stop прекращает ожидание, модель может ещё работать.</p></details><button class="action close">Вернуться в редактор</button></div></dialog>
+<dialog id="prefs"><div class="dialoghead"><h2>Настройки редактора</h2><button class="flat close" data-i="close" title="Закрыть"></button></div>
+<label class="row">Тема<select id="themePref"><option value="system">Системная</option><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label><label class="row">Размер кода<select id="size"><option>13</option><option>14</option><option selected>15</option><option>16</option><option>18</option><option>20</option></select></label>
+<label class="row">Номера строк<input type="checkbox" checked id="lines"></label>
+<label class="row">Панели друг под другом<input type="checkbox" id="stack"></label>
+<label class="row">Синхронная прокрутка<input type="checkbox" id="sync"></label>
+<p>Изменения применяются сразу и действуют до закрытия страницы.</p></dialog>
+<dialog id="log"><div class="dialoghead"><h2>История</h2><button class="flat close" data-i="close" title="Закрыть"></button></div><div id="records"></div><p>Выберите запись, чтобы открыть её в редакторе. История хранится только в этой вкладке.</p></dialog>
+<div id="toast" hidden></div>
+<script src="/art.js"></script><script src="/app.js"></script></html>
